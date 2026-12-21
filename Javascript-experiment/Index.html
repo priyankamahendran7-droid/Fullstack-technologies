@@ -1,1 +1,113 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Student Record Explorer</h1>
+            <p>Manage Student Records Using JavaScript</p>
+        </header>
+
+        <!-- Add Student Form -->
+        <section class="card">
+            <h2>Add Student</h2>
+
+            <form id="studentForm">
+                <input type="text" id="studentName"
+                    placeholder="Student Name" required>
+
+                <input type="text" id="studentSubject"
+                    placeholder="Subject" required>
+
+                <input type="number" id="studentMark"
+                    placeholder="Mark (0-100)"
+                    min="0" max="100" required>
+
+                <button type="submit">Add Student</button>
+            </form>
+        </section>
+
+        <!-- Search -->
+        <section class="card">
+            <h2>Search Student</h2>
+            <input type="text" id="searchInput"
+                placeholder="Search by name or subject...">
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Average Mark</h3>
+                <p id="averageMark">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Highest Mark</h3>
+                <p id="highestMark">0</p>
+            </div>
+        </section>
+
+        <!-- Student Records -->
+        <section class="card">
+            <h2>Student Records</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Mark</th>
+                            <th>Grade</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- File Handling -->
+        <section class="card">
+            <h2>File Handling</h2>
+
+            <button id="exportBtn">Export JSON</button>
+
+            <label for="importFile" class="import-button">
+                Import JSON
+            </label>
+
+            <input type="file" id="importFile"
+                accept=".json,application/json" hidden>
+
+            <button id="resetBtn" class="reset-button">
+                Reset Data
+            </button>
+
+            <p id="message"></p>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
