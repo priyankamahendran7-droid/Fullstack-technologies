@@ -10,104 +10,144 @@
 </head>
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <header>
-            <h1>Student Record Explorer</h1>
-            <p>Manage Student Records Using JavaScript</p>
-        </header>
+    <header>
+        <div>
+            <h1>🎓 Student Record Explorer</h1>
+            <p>Manage student academic records easily</p>
+        </div>
+        <span class="admin">Administrator</span>
+    </header>
 
-        <!-- Add Student Form -->
-        <section class="card">
-            <h2>Add Student</h2>
+    <section class="welcome">
+        <h2>Welcome Back!</h2>
+        <p>View, manage and analyse student performance.</p>
+    </section>
 
-            <form id="studentForm">
-                <input type="text" id="studentName"
-                    placeholder="Student Name" required>
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="stat-card">
+            <span>👨‍🎓</span>
+            <p>Total Students</p>
+            <h2 id="totalStudents">0</h2>
+        </div>
 
-                <input type="text" id="studentSubject"
-                    placeholder="Subject" required>
+        <div class="stat-card">
+            <span>📊</span>
+            <p>Average Mark</p>
+            <h2 id="averageMark">0</h2>
+        </div>
 
-                <input type="number" id="studentMark"
-                    placeholder="Mark (0-100)"
-                    min="0" max="100" required>
+        <div class="stat-card">
+            <span>🏆</span>
+            <p>Highest Mark</p>
+            <h2 id="highestMark">0</h2>
+        </div>
+    </section>
 
-                <button type="submit">Add Student</button>
-            </form>
-        </section>
+    <!-- Add Student -->
+    <section class="card">
+        <h2>➕ Add Student Record</h2>
 
-        <!-- Search -->
-        <section class="card">
-            <h2>Search Student</h2>
-            <input type="text" id="searchInput"
-                placeholder="Search by name or subject...">
-        </section>
+        <form id="studentForm">
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Student Name"
+                required
+            >
 
-        <!-- Statistics -->
-        <section class="stats">
-            <div class="stat-card">
-                <h3>Total Students</h3>
-                <p id="totalStudents">0</p>
-            </div>
+            <input
+                type="text"
+                id="studentSubject"
+                placeholder="Subject"
+                required
+            >
 
-            <div class="stat-card">
-                <h3>Average Mark</h3>
-                <p id="averageMark">0</p>
-            </div>
+            <input
+                type="number"
+                id="studentMark"
+                placeholder="Mark (0-100)"
+                min="0"
+                max="100"
+                required
+            >
 
-            <div class="stat-card">
-                <h3>Highest Mark</h3>
-                <p id="highestMark">0</p>
-            </div>
-        </section>
+            <button type="submit">Add Student</button>
+        </form>
 
-        <!-- Student Records -->
-        <section class="card">
-            <h2>Student Records</h2>
+        <p id="message" role="status"></p>
+    </section>
 
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Subject</th>
-                            <th>Mark</th>
-                            <th>Grade</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+    <!-- Student Records -->
+    <section class="card">
+        <div class="section-heading">
+            <h2>📋 Student Records</h2>
 
-                    <tbody id="studentTable">
-                    </tbody>
-                </table>
-            </div>
-        </section>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search name or subject..."
+            >
+        </div>
 
-        <!-- File Handling -->
-        <section class="card">
-            <h2>File Handling</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student Name</th>
+                        <th>Subject</th>
+                        <th>Mark</th>
+                        <th>Grade</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
 
-            <button id="exportBtn">Export JSON</button>
+                <tbody id="studentTable"></tbody>
+            </table>
+        </div>
 
-            <label for="importFile" class="import-button">
-                Import JSON
-            </label>
+        <p id="emptyMessage"></p>
+    </section>
 
-            <input type="file" id="importFile"
-                accept=".json,application/json" hidden>
+    <!-- JSON File Handling -->
+    <section class="card">
+        <h2>📁 File Handling</h2>
 
-            <button id="resetBtn" class="reset-button">
-                Reset Data
+        <p class="description">
+            Save your student records or import previously saved records.
+        </p>
+
+        <div class="file-buttons">
+            <button type="button" id="exportBtn">
+                ⬇ Export JSON
             </button>
 
-            <p id="message"></p>
-        </section>
+            <label for="importFile" class="import-btn">
+                ⬆ Import JSON
+            </label>
 
-    </div>
+            <input
+                type="file"
+                id="importFile"
+                accept=".json,application/json"
+                hidden
+            >
 
-    <script src="script.js"></script>
+            <button type="button" id="resetBtn" class="reset-btn">
+                ↻ Reset Sample Data
+            </button>
+        </div>
+    </section>
 
+    <footer>
+        <p>Student Record Explorer | JavaScript Experiment Lab</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
-
